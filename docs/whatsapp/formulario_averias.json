@@ -1,0 +1,122 @@
+{
+  "version": "7.3",
+  "screens": [
+    {
+      "id": "AVERIA",
+      "title": "Reportar una avería",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "tipos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "agua",
+              "title": "Fuga de agua o inundación"
+            }
+          ]
+        },
+        "apartamentos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "a1",
+              "title": "B-301"
+            }
+          ]
+        },
+        "varios_apartamentos": {
+          "type": "boolean",
+          "__example__": false
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextSubheading",
+            "text": "Cuéntanos qué pasa y lo atenderemos lo antes posible."
+          },
+          {
+            "type": "Dropdown",
+            "name": "apartamento",
+            "label": "Apartamento",
+            "data-source": "${data.apartamentos}",
+            "required": false,
+            "visible": "${data.varios_apartamentos}"
+          },
+          {
+            "type": "Dropdown",
+            "name": "tipo",
+            "label": "Tipo de avería",
+            "data-source": "${data.tipos}",
+            "required": true
+          },
+          {
+            "type": "TextInput",
+            "name": "lugar",
+            "label": "¿Dónde es?",
+            "input-type": "text",
+            "required": false,
+            "max-chars": 80,
+            "helper-text": "Ej.: baño principal, pasillo del piso 3"
+          },
+          {
+            "type": "TextArea",
+            "name": "descripcion",
+            "label": "Describe el problema",
+            "required": true,
+            "max-length": 600,
+            "helper-text": "Qué pasa y desde cuándo"
+          },
+          {
+            "type": "PhotoPicker",
+            "name": "fotos",
+            "label": "Fotos (opcional)",
+            "description": "Hasta 3 fotos",
+            "photo-source": "camera_gallery",
+            "min-uploaded-photos": 0,
+            "max-uploaded-photos": 3,
+            "max-file-size-kb": 10240
+          },
+          {
+            "type": "Footer",
+            "label": "Enviar reporte",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "apartamento": "${form.apartamento}",
+                "tipo": "${form.tipo}",
+                "lugar": "${form.lugar}",
+                "descripcion": "${form.descripcion}",
+                "fotos": "${form.fotos}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

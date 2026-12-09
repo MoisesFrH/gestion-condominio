@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest~=9.2.0
+pytest-asyncio~=1.4.1
+ruff~=0.17.4
+pymupdf~=2.1            # las pruebas leen los PDF generados
+playwright~=1.64.1       # opcional: capturas de pantalla automáticas
